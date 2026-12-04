@@ -4,7 +4,7 @@ I built this chatbot to answer questions about ISRO satellite missions and the d
 
 This is a student project and is not affiliated with ISRO or MOSDAC. All content comes from publicly available MOSDAC pages.
 
-**Live demo:** coming soon
+**Live demo:** https://isrobot-a2wxmqyykwsfzcrpq7zqjk.streamlit.app (search-only mode, see below)
 
 ## What it does
 
@@ -14,13 +14,24 @@ This is a student project and is not affiliated with ISRO or MOSDAC. All content
 - Says "I couldn't find anything relevant" when a question doesn't match the data, instead of guessing
 - Streams the answer word by word, so it feels responsive even on a CPU
 
-## How it works
+## Two ways to run it
 
-1. **Collect:** `ingest.py` scrapes the public MOSDAC pages, strips out the navigation menus that repeat on every page, and splits the text into chunks of up to 700 characters. Each chunk starts with its mission or product name, so "INSAT-3D" and "INSAT-3DR" don't get mixed up.
-2. **Search:** when you ask a question, `all-MiniLM-L6-v2` turns it into an embedding, and cosine similarity finds the closest chunks. If nothing scores above the threshold, the bot stops there.
-3. **Answer:** the best chunks go into a prompt that tells the model to answer only from that context. Llama 3.2 runs locally through Ollama and streams the reply back into a Streamlit chat.
+- **Public demo (search-only):** the hosted site runs on a free CPU server, which is too small for a language model. It shows the closest MOSDAC passages for your question, ranked by similarity.
+- **Full version (RAG):** on my own machine, a local Llama 3.2 model (through Ollama) writes the answer from those passages and streams it. I use this version for demos.
 
-The model client speaks the OpenAI-compatible API, so the same code can talk to another hosted model by changing three environment variables.
+The retrieval code is the same in both. The app checks whether a language model is configured, and falls back to search-only if not.
+
+## How well does it work?
+
+I wrote 30 test questions (25 about the data, 5 off-topic) and checked whether the right passage shows up in the top results. Run `python evaluate.py` to reproduce.
+
+- The right passage is the first result for 76% of questions and in the top 3 for 96%.
+- With the similarity threshold at 0.30, it answered all 25 real questions and refused all 5 off-topic ones. That is a small test set, so treat it as a rough guide.
+- Search takes about 30 ms per question on my laptop.
+
+What helped: removing duplicate passages and contact details from the scraped data, and giving a small score boost to passages whose title is named in the question (this fixed mix-ups like Oceansat-2 versus Oceansat-3). My first data-cleaning rule was too aggressive and made results worse, so I loosened it and re-measured.
+
+What still fails: a question about which satellite works alongside SARAL/AltiKa, because that fact sits in a passage that loses to similar SARAL passages.
 
 ## Tech used
 
@@ -65,6 +76,8 @@ python ingest.py
 - `scraper.py`: loads `chunks.json` and builds the embeddings
 - `ingest.py`: scrapes and cleans MOSDAC pages into `chunks.json`
 - `chunks.json`: the cleaned data, with the source URL for each chunk
+- `api.py`: a FastAPI backend with one `/ask` endpoint (retrieval plus Llama)
+- `evaluate.py`, `eval_set.json`: the test questions and the script that measures retrieval
 
 ## Things I changed from last version
 
@@ -72,13 +85,6 @@ python ingest.py
 - About half of my first full scrape was website menu text repeated on every page. Filtering it out cleaned the search results.
 - The small 1B and 3B models sometimes mix up related ideas, such as an instrument and the quantity it measures. A bigger model would likely help.
 - On my CPU-only laptop, a model answer takes a few seconds, which is why I stream the output.
-
-## Next steps
-
-- Measure retrieval quality with a labelled question set and tune the similarity threshold from data
-- Wrap the pipeline in a FastAPI service with input validation and tests
-- Add a Dockerfile
-- Try hybrid search (keyword plus embeddings) and reranking
 
 ## How well does it work?
 
@@ -88,6 +94,13 @@ I wrote 30 test questions (25 about the data, 5 off-topic) and checked whether t
 - With the similarity threshold at 0.30, it answered all 25 real questions and refused all 5 off-topic ones. That is a small test set, so treat it as a rough guide.
 - Search takes about 30 ms per question on my laptop.
 
-What helped: removing duplicate passages and contact details from the scraped data, and giving a small score boost to passages whose title is named in the question (this fixed mix-ups like Oceansat-2 versus Oceansat-3). My first data-cleaning rule was too aggressive and made results worse, so I loosened it and re-measured.
+What helped: removing duplicate passages and contact details, and giving a small score boost to passages whose title is named in the question (this fixed mix-ups like Oceansat-2 versus Oceansat-3). My first data-cleaning rule was too aggressive and made results worse, so I loosened it and re-measured.
 
-What still fails: a question about which satellite works alongside SARAL/AltiKa, because that fact sits in a passage that loses to similar SARAL passages.
+What still fails: a question about which satellite works alongside SARAL/AltiKa.
+
+## Next Steps
+
+- Add a Dockerfile
+- Stream answers from the API
+- Try hybrid search (keyword plus embeddings) and reranking
+- Run the model on a GPU server for faster answers
