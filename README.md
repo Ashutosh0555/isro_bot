@@ -79,3 +79,15 @@ python ingest.py
 - Wrap the pipeline in a FastAPI service with input validation and tests
 - Add a Dockerfile
 - Try hybrid search (keyword plus embeddings) and reranking
+
+## How well does it work?
+
+I wrote 30 test questions (25 about the data, 5 off-topic) and checked whether the right passage shows up in the top results. Run `python evaluate.py` to reproduce.
+
+- The right passage is the first result for 76% of questions and in the top 3 for 96%.
+- With the similarity threshold at 0.30, it answered all 25 real questions and refused all 5 off-topic ones. That is a small test set, so treat it as a rough guide.
+- Search takes about 30 ms per question on my laptop.
+
+What helped: removing duplicate passages and contact details from the scraped data, and giving a small score boost to passages whose title is named in the question (this fixed mix-ups like Oceansat-2 versus Oceansat-3). My first data-cleaning rule was too aggressive and made results worse, so I loosened it and re-measured.
+
+What still fails: a question about which satellite works alongside SARAL/AltiKa, because that fact sits in a passage that loses to similar SARAL passages.

@@ -79,6 +79,11 @@ def make_chunks(title, blocks):
         chunks.append(" ".join(cur))
     return [f"{title}: {c}" for c in chunks if len(c) >= 60]
 
+def is_noise(text):
+    if re.search(r"[\w.]+@[\w.]+\.\w+", text) or "ph:+" in text.lower():
+        return True  # email addresses or phone numbers
+    years = len(re.findall(r"\b(?:19|20)\d{2}\b", text))
+    return years >= 6  # refrence lists of years are not useful for answering questions
 
 def main():
     headers = {"User-Agent": "isro-bot-student-project"}
@@ -97,11 +102,21 @@ def main():
     counts = collections.Counter(b for _, blocks in pages.values() for b in set(blocks))
 
     out = []
+    seen_bodies = set()
+    dropped = 0
     for title, (url, blocks) in pages.items():
         blocks = [b for b in blocks if counts[b] < 3]
-        chunks = make_chunks(title, blocks)
-        print(f"{len(chunks):3d} chunks  {title}")
-        out += [{"text": c, "source": url} for c in chunks]
+        kept = 0
+        for c in make_chunks(title, blocks):
+            body = c.split(": ", 1)[1]
+            if body in seen_bodies or is_noise(body):
+                dropped += 1
+                continue
+            seen_bodies.add(body)
+            out.append({"text": c, "source": url})
+            kept += 1
+        print(f"{kept:3d} chunks  {title}")
+    print(f"Dropped as duplicate or noise: {dropped}")
 
     with open("mosdac_faq.json", encoding="utf-8") as f:
         for item in json.load(f):

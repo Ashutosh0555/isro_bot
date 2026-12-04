@@ -108,10 +108,6 @@
     "source": "https://www.mosdac.gov.in/bayesian-based-mt-saphir-rainfall"
   },
   {
-    "text": "Bayesian based MT-SAPHIR rainfall: Rainfall estimates are not provided in the 3 outermost scan positions of the SAPHIR scan. HDF5 file: MTSAPS__VVV_*_YYYY_MM_DD_*.Bayesian_RR.h5 VVV is the Level 1 version number YYYY is the year, MM is the month and DD is the date of the orbit. Neerja Sharma, GRD/AOSG/EPSA, SAC(ISRO), Ahmedabad-380015, India. Ph:+91 79 26916115. Email: neerjasharma@sac.isro.gov.in Kaushik Gopalan, GRD/AOSG/EPSA, SAC (ISRO), Ahmedabad-380015, India. Ph: +91 79 2691 6110. Email: kaushikg@sac.isro.gov.in",
-    "source": "https://www.mosdac.gov.in/bayesian-based-mt-saphir-rainfall"
-  },
-  {
     "text": "GPS derived integrated water vapour: GPS receivers from GAGAN TEC Network GAMIT software used to derive Zenith Tropspheric Delay (ZTD) Integrated Water Vapor (IWV) derived using procedure described in Bevis et. al. (1992) M. Bevis, S. Businger, T. A. Herring, C. Rocken, R. A. Anthes, and R. H. Ware, “GPS Meteorology: Remote sensing of atmospheric water vapor using global positioning system,” J. Geophys. Res., vol. 97, pp. 15, 787-15, 801, 1992. Herring, T. A., R. W. King, and S. C. McClusky. \"Introduction to Gamit/Globk.\" Massachusetts Institute of Technology, Cambridge (2008). Acharya, R., M. R. Sivaraman, K. Bandyopadhyay, N. Nagori, S. Sunda, and S. Regar (2007), Ionospheric studies for the implementation of GAGAN, Ind. J.",
     "source": "https://www.mosdac.gov.in/gps-derived-integrated-water-vapour"
   },
@@ -176,10 +172,6 @@
     "source": "https://www.mosdac.gov.in/inland-water-height"
   },
   {
-    "text": "Inland water height: EPSA/MPSG/PMD/2013/01. S Chander, D Ganguly, AK Dubey, PK Gupta, RP Singh and P Chauhan(2014).Inland water bodies monitoring using satellite altimetry overIndian region, The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, Volume XL-8, 2014, ISPRS Technical Commission VIII Symposium, 09 ? 12 December 2014, Hyderabad, India. A K Dubey, P K Gupta, S Dutta and R P Singh (2015). Water Level Retrieval using SARAL/AltiKa Observations in the Braided Brahmaputra River, Eastern India, Marine Geodesy, DOI: 10.1080/01490419.2015.1008156 D Ganguly, S Chander, S Deasi and P Chauhan.",
-    "source": "https://www.mosdac.gov.in/inland-water-height"
-  },
-  {
     "text": "Inland water height: D Ganguly, S Chander, S Deasi and P Chauhan. Optimal waveform retracker for inland water bodies: A case study over Ukai Dam/Reservoir, is under review in the journal of Marine Geodesy. P K Gupta, A K Dubey, N Goswami, R P Singh and P Chauhan (2015): Use of SARAL/AltiKa Observations for Modeling River Flow. Marine Geodesy (accepted). The water level over the inland water bodies can be retrieved using altimeter waveforms data. The range information is estimated based on the arrival time of the radar pulse. This range is then corrected for Dry tropospheric correction, wet tropospheric correction, ionospheric correction, and tidal correction, i.e. Load tide, solid earth tide.",
     "source": "https://www.mosdac.gov.in/inland-water-height"
   },
@@ -193,10 +185,6 @@
   },
   {
     "text": "River discharge: 1. GDR tracked data of ENVISAT and Jason-2 (PISTACH Hydrology) at Yanam (estuarine side) and Bhadrachalam (riverine side) for the entire period of respective missions were obtained from a. ENVISAT website( http://earth.esa.int/ ) b.AVISO website( https://www.aviso.altimetry.fr )(Jason-2) 2. SARAL/AltiKa data were obtained from MOSDAC website ( http://www.mosdac.gov.in ) path delay in the atmosphere through which the radar pulse passes the nature of the reflecting sea surface All range corrections are added to the range Rating curve methodology was developed between Altimeter river height and in-situ river discharge (Rantz et al. 1982).",
-    "source": "https://www.mosdac.gov.in/river-discharge"
-  },
-  {
-    "text": "River discharge: 1982). Coastal and Hydrology Altimetry product (PISTACH), handbook 2010. Frappart, F., S. Calmant, M. Cauhope, F. Seyler, and A. Cazenave (2006), Validation of ENVISAT RA-2 derived water levels over the Amazon Basin, Remote Sens. Environ., 100, 252 - 264, doi:10.1016/j.rse.2005.10.027. Rantz, S. E., et al. (1982), Measurement and computation of streamflow: Volume 2. Computation of discharge, Water Supply Paper 2175, U.S. Geol. Surv., pp. 285 - 631. Santos da Silva, J., S. Calmant, F. Seyler, O. C. R. Filho, G. Cochonneau, and W. J. Mansur (2010), Water levels in the Amazon basin derived from the ERS 2 and ENVISAT radar altimetry missions, Remote Sens.",
     "source": "https://www.mosdac.gov.in/river-discharge"
   },
   {
@@ -232,10 +220,6 @@
     "source": "https://www.mosdac.gov.in/SPADEX1HRC"
   },
   {
-    "text": "SPADEX-1 HRC earth viewing data: K.Suresh, PSPD/PMPG/SIPA SAC (ISRO), Ahmedabad-380015, India. Ph:+91 79 2691 4710.Email: ksuresh@sac.isro.gov.in Shweta, PSPD/PMPG/SIPA SAC (ISRO), Ahmedabad-380015, India. Ph:+91 79 2691 4765.Email: shwetaverma @sac.isro.gov.in Access Rights or Restriction Geo corrected frames using HRC payload data. HRC, Geo corrected, SPADEX. PSPD/PMPG/SIPA SAC (ISRO), Ahmedabad-380015 Space Applications Centre (ISRO), Ahmedabad, India Data processing for HRC payload Scientist/Engineer-SD Vertical Extent (minimumValue, maximumValue, unitOfMeasure, vertical datum) Latitude Range: -90 to 90 deg Longitude Range: 0 to 360 deg Geographic name, geographic Identifier Lat_min: 40S, Lat_max: 40N",
-    "source": "https://www.mosdac.gov.in/SPADEX1HRC"
-  },
-  {
     "text": "SPADEX-1 HRC earth viewing data: Lat_min: 40S, Lat_max: 40N Access Rights or Restrictions Distribution Information Online download of data files in GeoTiff format",
     "source": "https://www.mosdac.gov.in/SPADEX1HRC"
   },
@@ -253,10 +237,6 @@
   },
   {
     "text": "SPADEX-1 MMX earth viewing data: 'STN' stands for Station-id, ex: MU2. 'P#' stands for P1/P2. 'SAT' stands for satellite name, ex: SD2 'ORBNO' corresponds to the orbit number, ex: 04070 ' YYDDDHHMMSSMSE ' corresponds to the file closing time after data is received. ‘YY’ is Year Integer Value. ‘DDD’ is Julian Day Integer Value. ‘HH’ is Hour Integer Value. ‘MM’ is Minutes Integer Value. ‘SS’ is Seconds Integer Value. ‘MSE’ is Milliseconds Integer value ‘m’ signifies major version number while ‘n ‘ signifies minor version number. All the data files are in GeoTiff format. Core Metadata Elements Data Lineage or Quality Band to Band Registered geo corrected product in NCC form.",
-    "source": "https://www.mosdac.gov.in/SPADEX1MMX"
-  },
-  {
-    "text": "SPADEX-1 MMX earth viewing data: Band to Band Registered geo corrected product in NCC form. Miniature Multispectral camera (MMX) band-to-band registered data from SPADEX mission The data products will mainly be used for natural resource study. K.Suresh, PSPD/PMPG/SIPA SAC (ISRO), Ahmedabad-380015, India. Ph:+91 79 2691 4710.Email: ksuresh@sac.isro.gov.in Abdullah Suhail Ayyub Zinjani, PSPD/PMPG/SIPA SAC (ISRO), Ahmedabad-380015, India. Ph:+91 79 2691 4763.Email: abdul@sac.isro.gov.in Access Rights or Restriction Band to Band Registered geo corrected product as Natural Color Composite(NCC) using MMX payload data. May 2025 – April 2026 Space Applications Centre (ISRO), Ahmedabad, India Data processing for MMX payload",
     "source": "https://www.mosdac.gov.in/SPADEX1MMX"
   },
   {
@@ -340,10 +320,6 @@
     "source": "https://www.mosdac.gov.in/indian-mainland-coastal-product"
   },
   {
-    "text": "Indian mainland coastal product: D., 1999, A global ocean tide model from TOPEX/POSEIDON altimetry: GOT99.2, NASA Tech. Memorandum 1999-209478, Goddard Space Flight Center, Greenbelt, MD. SARAL/AltiKa Products Handbook, SALP-MU-M-OP-15984-CN, 2, 4, December 9, 2013 Remya, G., Kumar, R., Basu, S., &amp; Sarkar, A. (2011). Altimeter-derived ocean wave period using genetic algorithm. IEEE Geoscience and Remote Sensing Letters, 8(2), 354-358. R. Govindan, R. Kumar, S. Basu and A. Sarkar. &quot; Altimeter-Derived Ocean Wave Period Using Genetic Algorithm, &quot; IEEE Geosci. Remote Sens. Lett.,VOL 8.NO. 2,pp. 354 - 358, March 2011 Sindhu, B., I. Suresh, A. S. Unnikrishnan, N. V. Bhatkar, S.Neetu and G. S. Michael 2007.",
-    "source": "https://www.mosdac.gov.in/indian-mainland-coastal-product"
-  },
-  {
     "text": "Indian mainland coastal product: Michael 2007. Improved bathymetric data sets for the shallow water regions in the Indian Ocean. J. Earth Syst. Sci.,116,61–274. Sreejith, K.M., Rajesh, S., Majumdar, T.J., Srinivasa Rao G., Radhakrishna, M., Krishna, K.S., Rajawat A.S., 2013. High-resolution residual geoid and gravity anomaly data of the northern Indian Ocean - an input to geological understanding. J. Asian Earth Sci. 62, 616–626. User should refer User Handbook “Moving closer to the coast by SARAL/AltiKa: Geophysical Product for Indian Mainland Region” for complete reference to the algorithm and processing steps.",
     "source": "https://www.mosdac.gov.in/indian-mainland-coastal-product"
   },
@@ -404,10 +380,6 @@
     "source": "https://www.mosdac.gov.in/sea-ice-occurrence-probability"
   },
   {
-    "text": "Sea ice occurrence probability: Oza, Rashmi Sharma, and Raj Kumar (2015). Sea Ice Occurrence Probability Data and Its Applications Over the Antarctic. Manuscript submitted to a journal. This dataset may be cited as (Rajak et al, 2015). Comiso, J. C. 2000, updated 2014. Bootstrap Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS. Version 2. [October 1978 to December 2012]. Boulder, Colorado USA: NASA DAAC at the National Snow and Ice Data Center. Rajak D. Ram, R.K. Kamaljit Singh, Jayaprasad P., Sandip R. Oza, Rashmi Sharma, and Raj Kumar (2015). PROBABILISTIC SEA ICE OCCURRENCE DATA OVER ANTARCTIC REGION. Manuscript under preparation. Daily Probability of occurrence of sea ice: Pr = 100 x N / (Y-n)",
-    "source": "https://www.mosdac.gov.in/sea-ice-occurrence-probability"
-  },
-  {
     "text": "Sea ice occurrence probability: Daily Probability of occurrence of sea ice: Pr = 100 x N / (Y-n) N, is the number of times the pixel has been classified as sea ice (sea ice concentration => 15%); Y, is the total possible observations, and n is the number of years with data loss on that particular date. Accuracy assessment of the dataset has not been carried out. The inherent problems of the major input sea ice concentration data (from NSIDC site) may be considered the problems with this dataset. Northern Hemisphere EASE-Grid 2.0 Weekly Snow Cover and Sea Ice Extent. Version 4. Boulder, Colorado USA: NASA DAAC at the National Snow and Ice Data Center (Brodzik, M. and R. Armstrong. 2013.). [ http://nsidc.org/data ].",
     "source": "https://www.mosdac.gov.in/sea-ice-occurrence-probability"
   },
@@ -441,10 +413,6 @@
   },
   {
     "text": "INSAT-3D introduction: I NSAT-3D is a dedicated meteorological spacecraft designed for enhanced meteorological observation and monitoring of land and ocean surfaces of weather forecasting and disaster warning. INSAT-3D is configured on I-2K bus with Sounder, Imager and Data Relay Transponder (DRT) and Satellite Aided Search & Rescue (SAS&R) Payloads. INSAT-3D was flown on July 26, 2013 with a lift of mass of about 2100 kg by ARIANE-5/GSLV-MK II /Soyuz launcher and expected minimum mission life is seven years. Communication Payload sub systems are configured to support INSAT system for DRT SAS&R and Meteorological Payload services.",
-    "source": "https://www.mosdac.gov.in/insat-3d-introduction"
-  },
-  {
-    "text": "INSAT-3D introduction: Communication Payload sub systems are configured to support INSAT system for DRT SAS&R and Meteorological Payload services. The mission goal is stated as \"to provide an operational, environmental & storm warning system to protect life & property and also to monitor earth's surface and carryout oceanic observations and also provide data dissemination capabilities\" The satellite has 3 payloads Meteorological (MET) - IMAGER and SOUNDER Data Relay Transponder (DRT) Satellite Aided Search and Rescue (SAS&R)",
     "source": "https://www.mosdac.gov.in/insat-3d-introduction"
   },
   {
@@ -497,18 +465,6 @@
   },
   {
     "text": "SARAL-AltiKa introduction: S ARAL mission results from the common interest of both CNES and ISRO in studying ocean from space using altimetry system and in promoting maximum use of the ARGOS Data Collecting System. Radar altimetry by satellite is a technique used in oceanography to measure, globally over the oceans, the sea level needed to understand ocean circulation and its variability. The importance of altimetry data to better understand the ocean circulation and its impact on the climate of the Earth led to the TOPEX/Poseidon and Jason series of satellites complemented by ERS1-2, GFO and ENVISAT.",
-    "source": "https://www.mosdac.gov.in/saral-altika-introduction"
-  },
-  {
-    "text": "SARAL-AltiKa introduction: The importance of altimetry data to better understand the ocean circulation and its impact on the climate of the Earth led to the TOPEX/Poseidon and Jason series of satellites complemented by ERS1-2, GFO and ENVISAT. With the launch of these missions began a data collection that must continue well into the century in order to monitor the inter-annual evolution and separate transient phenomena from secular variations. SARAL/AltiKa mission belongs to the global altimetry system and then participates to the precise and accurate observations of ocean circulation and sea surface elevation for its life time.",
-    "source": "https://www.mosdac.gov.in/saral-altika-introduction"
-  },
-  {
-    "text": "SARAL-AltiKa introduction: SARAL/AltiKa mission belongs to the global altimetry system and then participates to the precise and accurate observations of ocean circulation and sea surface elevation for its life time. Thus it is the aim of AltiKa part of the SARAL mission to provide altimetric measurements designed to study ocean circulation and sea surface elevation with the same accuracy as the one provided by ENVISAT mission and complementary to Jasons mission. The AltiKa project developed by CNES is based on a large Ka-band altimeter (35.75 GHz, 500MHz), 1st oceanographic altimeter using such a high frequency.",
-    "source": "https://www.mosdac.gov.in/saral-altika-introduction"
-  },
-  {
-    "text": "SARAL-AltiKa introduction: The AltiKa project developed by CNES is based on a large Ka-band altimeter (35.75 GHz, 500MHz), 1st oceanographic altimeter using such a high frequency. The use of the Ka-band frequency will supply more accurate measurements (improvement of the spatial and vertical resolution) enabling a better observation of ices, coastal areas, continental water bodies as well as the waves height. The drawback of this Ka-band frequency is its sensitivity to rain that can lead to signal attenuation.",
     "source": "https://www.mosdac.gov.in/saral-altika-introduction"
   },
   {
