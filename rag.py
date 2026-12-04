@@ -71,3 +71,5 @@ def stream_answer(question, chunks):
                 yield delta
     except Exception as e:
         yield f"Sorry, the language model call failed: {e}"
+def llm_configured():
+    return all(_setting(k) for k in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"))

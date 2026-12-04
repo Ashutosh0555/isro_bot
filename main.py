@@ -1,7 +1,7 @@
 import streamlit as st
 
 from chat_mind import find_similar_paragraphs
-from rag import stream_answer
+from rag import llm_configured, stream_answer
 from scraper import get_data
 
 st.title("ISRO Chatbot")
@@ -21,7 +21,7 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-if prompt := st.chat_input("Ask me anything about all the ISRO Missions"):
+if prompt := st.chat_input("Ask me anything about ISRO missions"):
     with st.chat_message("user"):
         st.markdown(prompt)
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -31,13 +31,19 @@ if prompt := st.chat_input("Ask me anything about all the ISRO Missions"):
     )
 
     with st.chat_message("assistant"):
-        if results:
+        if results and llm_configured():
             reply = st.write_stream(
                 stream_answer(prompt, [para for _, para in results])
             )
             with st.expander("Sources"):
                 for score, para in results:
                     st.markdown(f"**Score {score:.2f}**\n\n{para}")
+        elif results:
+            reply = "\n\n".join(
+                f"**Match {i + 1} (score {score:.2f})**\n\n{para}"
+                for i, (score, para) in enumerate(results)
+            )
+            st.markdown(reply)
         else:
             reply = ("Sorry, I couldn't find anything relevant in my ISRO data. "
                      "Try rephrasing or ask about a specific mission.")
