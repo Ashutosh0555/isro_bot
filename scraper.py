@@ -1,7 +1,3 @@
-# %%
-import pandas as pd
-import requests
-from bs4 import BeautifulSoup as bs
 from sentence_transformers import SentenceTransformer
 import json
 
