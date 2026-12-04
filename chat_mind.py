@@ -1,4 +1,4 @@
-print("is working")
+
 from sklearn.metrics.pairwise import cosine_similarity# primary way of testing if user input matches our stored data
 import numpy as np
 from sentence_transformers import SentenceTransformer  # for inference  

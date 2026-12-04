@@ -27,7 +27,7 @@ if prompt := st.chat_input("Ask me anything about all the ISRO Missions"):
     st.session_state.messages.append({"role": "user", "content": prompt})
 
     results = find_similar_paragraphs(
-        prompt, ls, embeddings, model, top_k=3, threshold=0.35
+        prompt, ls, embeddings, model, top_k=3, threshold=0.30
     )
 
     with st.chat_message("assistant"):
