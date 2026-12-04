@@ -1,16 +1,21 @@
-import chat_mind
 import streamlit as st
-from scraper import get_data
+
 from chat_mind import find_similar_paragraphs
+from rag import stream_answer
+from scraper import get_data
 
 st.title("ISRO Chatbot")
 
+
+@st.cache_resource
+def load_data():
+    return get_data()
+
+
+ls, embeddings, model = load_data()
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
-
-
-if "ls" not in st.session_state:
-    st.session_state.ls, st.session_state.embeddings, st.session_state.model = get_data()
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
@@ -22,16 +27,19 @@ if prompt := st.chat_input("Ask me anything about all the ISRO Missions"):
     st.session_state.messages.append({"role": "user", "content": prompt})
 
     results = find_similar_paragraphs(
-    prompt,
-    st.session_state.ls,
-    st.session_state.embeddings,
-    st.session_state.model
-)
-
-    reply = "\n\n".join(
-        [f"✅ Score: {score:.2f}\n{para}" for score, para in results]# gives all the answers which matches by cosine similarity
+        prompt, ls, embeddings, model, top_k=3, threshold=0.35
     )
 
     with st.chat_message("assistant"):
-        st.markdown(reply)
+        if results:
+            reply = st.write_stream(
+                stream_answer(prompt, [para for _, para in results])
+            )
+            with st.expander("Sources"):
+                for score, para in results:
+                    st.markdown(f"**Score {score:.2f}**\n\n{para}")
+        else:
+            reply = ("Sorry, I couldn't find anything relevant in my ISRO data. "
+                     "Try rephrasing or ask about a specific mission.")
+            st.markdown(reply)
     st.session_state.messages.append({"role": "assistant", "content": reply})
